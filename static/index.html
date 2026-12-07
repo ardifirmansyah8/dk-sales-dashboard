@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Sales dashboard</h1>
+    <p class="sub" id="sub">Loading…</p>
+  </div>
+</header>
+
+<main class="wrap" id="main" aria-busy="true">
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="filters">
+    <label for="region">Region</label>
+    <select id="region"><option value="">All regions</option></select>
+  </div>
+
+  <section class="tiles" id="tiles" aria-label="Key numbers"></section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head">
+        <h2 id="area-title">Net sales by region</h2>
+        <div class="legend" data-legend></div>
+      </div>
+      <div id="area-chart"></div>
+      <details class="tableview"><summary>Show as table</summary><div class="tablebox" id="area-table"></div></details>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Net sales by brand</h2>
+        <div class="legend" data-legend></div>
+      </div>
+      <div id="brand-chart"></div>
+      <details class="tableview"><summary>Show as table</summary><div class="tablebox" id="brand-table"></div></details>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 id="weak-title">5 weakest outlets</h2>
+    <p class="note" id="weak-rule"></p>
+    <div class="tablebox"><table class="weak" id="weak"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Summary for Telegram</h2>
+      <div class="seg" role="group" aria-label="Summary language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
+      </div>
+    </div>
+    <p class="message" id="summary"></p>
+    <div class="actions">
+      <button type="button" class="primary" id="copy">Copy text</button>
+      <span class="note" id="copy-status" role="status"></span>
+      <span class="note count" id="count"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Data quality</h2>
+    <p class="note">What the app fixed or flagged in the file before counting anything.</p>
+    <ul class="quality" id="quality"></ul>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
